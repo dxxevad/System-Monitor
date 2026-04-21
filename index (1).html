@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delalaw — Buy & Sell in Ethiopia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="delalaw.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-mark">ዳ</div>
+        <div>
+          <div class="logo-name">Delalaw</div>
+          <div class="logo-tagline">ደላላው</div>
+        </div>
+      </div>
+      <div class="header-search">
+        <input type="text" id="main-search" placeholder="Search listings..." oninput="handleSearch(this.value)" />
+        <button class="search-btn" onclick="handleSearch(document.getElementById('main-search').value)">🔍</button>
+      </div>
+      <div class="header-actions">
+        <button class="btn-outline" onclick="showView('my-listings')">My Listings</button>
+        <button class="btn-post" onclick="openPostModal()">+ Post Ad</button>
+      </div>
+    </div>
+    <!-- Category Bar -->
+    <div class="cat-bar">
+      <button class="cat-btn active" onclick="filterCategory('All')">All</button>
+      <button class="cat-btn" onclick="filterCategory('Electronics')">📱 Electronics</button>
+      <button class="cat-btn" onclick="filterCategory('Vehicles')">🚗 Vehicles</button>
+      <button class="cat-btn" onclick="filterCategory('Property')">🏠 Property</button>
+      <button class="cat-btn" onclick="filterCategory('Fashion')">👗 Fashion</button>
+      <button class="cat-btn" onclick="filterCategory('Furniture')">🛋️ Furniture</button>
+      <button class="cat-btn" onclick="filterCategory('Jobs')">💼 Jobs</button>
+      <button class="cat-btn" onclick="filterCategory('Other')">📦 Other</button>
+    </div>
+  </header>
+
+  <!-- VIEWS -->
+  <div class="views-wrap">
+
+    <!-- HOME VIEW -->
+    <div id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Ethiopia's<br><em>New</em> Marketplace</h1>
+          <p>Buy, sell, and connect with people near you.</p>
+          <button class="btn-post hero-cta" onclick="openPostModal()">Post Free Ad</button>
+        </div>
+        <div class="hero-art">
+          <div class="art-circle c1"></div>
+          <div class="art-circle c2"></div>
+          <div class="art-circle c3"></div>
+          <div class="art-tag t1">📱 Electronics</div>
+          <div class="art-tag t2">🚗 Cars</div>
+          <div class="art-tag t3">🏠 Property</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 id="listings-title">Latest Listings</h2>
+        <span id="listings-count" class="count-tag">0 ads</span>
+      </div>
+      <div id="listings-grid" class="listings-grid"></div>
+      <p id="no-listings" class="empty-state" style="display:none">
+        <span>🔍</span><br>No listings found.<br>Be the first to post!
+      </p>
+    </div>
+
+    <!-- LISTING DETAIL VIEW -->
+    <div id="view-detail" class="view">
+      <button class="back-btn" onclick="showView('home')">← Back</button>
+      <div id="detail-content"></div>
+    </div>
+
+    <!-- MY LISTINGS VIEW -->
+    <div id="view-my-listings" class="view">
+      <div class="section-header" style="padding-top:2rem">
+        <h2>My Listings</h2>
+        <button class="btn-post" onclick="openPostModal()">+ Post New</button>
+      </div>
+      <div id="my-listings-grid" class="listings-grid"></div>
+      <p id="no-my-listings" class="empty-state" style="display:none">
+        <span>📦</span><br>You haven't posted any ads yet.
+      </p>
+    </div>
+
+    <!-- SEARCH RESULTS VIEW -->
+    <div id="view-search" class="view">
+      <div class="section-header" style="padding-top:2rem">
+        <h2 id="search-title">Search Results</h2>
+        <button class="btn-outline" onclick="showView('home')">← Back</button>
+      </div>
+      <div id="search-grid" class="listings-grid"></div>
+      <p id="no-search" class="empty-state" style="display:none">
+        <span>😕</span><br>No results found.
+      </p>
+    </div>
+
+  </div><!-- end views-wrap -->
+
+  <!-- POST AD MODAL -->
+  <div class="modal-overlay" id="post-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Post Free Ad</h2>
+        <button class="close-btn" onclick="closePostModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ad Title *</label>
+            <input type="text" id="post-title" placeholder="e.g. iPhone 14 Pro Max 256GB" />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="post-category">
+              <option value="">Select category...</option>
+              <option>Electronics</option><option>Vehicles</option><option>Property</option>
+              <option>Fashion</option><option>Furniture</option><option>Jobs</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price (ETB) *</label>
+            <input type="number" id="post-price" placeholder="e.g. 45000" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Condition</label>
+            <select id="post-condition">
+              <option>New</option><option>Like New</option>
+              <option>Good</option><option>Fair</option><option>For Parts</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Description *</label>
+          <textarea id="post-desc" placeholder="Describe your item — condition, age, reason for selling..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Location *</label>
+            <input type="text" id="post-location" placeholder="e.g. Bole, Addis Ababa" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="text" id="post-phone" placeholder="e.g. 0912345678" />
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Seller Name</label>
+          <input type="text" id="post-seller" placeholder="Your name" />
+        </div>
+        <div class="form-group full">
+          <label>Image Emoji (pick one to represent your item 😄)</label>
+          <div class="emoji-picker" id="emoji-picker">
+            📱 💻 🖥️ 🚗 🏠 👗 👟 🛋️ 📷 🎮 🏍️ 🚚 📺 🎸 ⌚ 💍 🔧 📚 🍳 🛵
+          </div>
+          <input type="text" id="post-emoji" placeholder="Or type an emoji..." value="📦" />
+        </div>
+        <button class="btn-post full-btn" onclick="postAd()">🚀 Post Ad Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-overlay" id="contact-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Contact Seller</h2>
+        <button class="close-btn" onclick="closeContactModal()">✕</button>
+      </div>
+      <div id="contact-info" class="contact-info"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="delalaw.js"></script>
+</body>
+</html>
